@@ -1,0 +1,323 @@
+/* ==========================================================================
+   1. RESET Y CONFIGURACIÓN DEL MAPA
+   ========================================================================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#map {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   2. BARRA SUPERIOR (TOPBAR / BUSCADOR)
+   ========================================================================== */
+#topbar {
+    position: fixed !important;
+    top: 16px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 90% !important;
+    max-width: 640px !important;
+    z-index: 1000 !important;
+    border-radius: 30px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    padding: 6px 14px !important;
+    transition: all 0.25s ease-in-out !important;
+}
+
+/* Efecto al hacer clic/foco en el buscador */
+#topbar:focus-within {
+    background: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 8px 28px rgba(26, 115, 232, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+    border-color: rgba(26, 115, 232, 0.4) !important;
+}
+
+#topbar input {
+    background: transparent !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #202124 !important;
+    box-shadow: none !important;
+}
+
+#topbar input::placeholder {
+    color: #70757a !important;
+}
+
+#topbar button {
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+#topbar button:active {
+    transform: scale(0.92);
+}
+
+/* ==========================================================================
+   3. INDICADOR GPS (PÍLDORA DE ESTADO)
+   ========================================================================== */
+#gps-indicator {
+    position: fixed !important;
+    top: 72px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 20px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #1f2937 !important;
+    padding: 5px 14px !important;
+    letter-spacing: 0.2px;
+}
+
+#gps-indicator .bar {
+    width: 3px;
+    background-color: #34a853;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   4. BRÚJULA, CONTROLES DE ZOOM Y ESCALA
+   ========================================================================== */
+#compass {
+    position: fixed !important;
+    top: 16px !important;
+    right: 16px !important;
+    z-index: 1000 !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    cursor: pointer;
+}
+
+#compass:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15) !important;
+}
+
+#compass:active {
+    transform: scale(0.95);
+}
+
+/* Zoom Elevado por encima del Bottom Sheet */
+#zoom-controls {
+    position: fixed !important;
+    right: 16px !important;
+    bottom: 300px !important;
+    z-index: 1000 !important;
+}
+
+.zoom-btn {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #3c4043 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.15s ease !important;
+}
+
+.zoom-btn:hover {
+    background: #ffffff !important;
+    color: #1a73e8 !important;
+    transform: translateY(-1px);
+}
+
+.zoom-btn:active {
+    transform: translateY(1px) scale(0.96);
+}
+
+#scale-bar {
+    position: fixed !important;
+    left: 16px !important;
+    bottom: 230px !important;
+    z-index: 1000 !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(6px);
+    padding: 3px 10px !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #4a5568 !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+#scale-bar .bar-line {
+    width: 35px;
+    height: 3px;
+    background: #4a5568;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   5. BOTTOM SHEET (PANEL INFERIOR)
+   ========================================================================== */
+#bottom-sheet {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 990 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.08) !important;
+    padding: 12px 20px 18px 20px !important;
+    border-top-left-radius: 24px !important;
+    border-top-right-radius: 24px !important;
+}
+
+.bs-handle {
+    width: 42px !important;
+    height: 5px !important;
+    border-radius: 10px !important;
+    margin: 0 auto 14px auto !important;
+    background-color: #cbd5e1 !important;
+}
+
+/* Tarjetas de Coordenadas */
+.coord-card {
+    background: rgba(248, 250, 252, 0.85) !important;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border-radius: 12px !important;
+    transition: all 0.2s ease !important;
+}
+
+.coord-card:hover {
+    background: #ffffff !important;
+    border-color: rgba(203, 213, 225, 1) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Botones Principales de Acción */
+#bottom-sheet .btn-primary {
+    background: linear-gradient(135deg, #1a73e8, #1557b0) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3) !important;
+    transition: all 0.2s ease !important;
+}
+
+#bottom-sheet .btn-success {
+    background: linear-gradient(135deg, #34a853, #2d8e47) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(52, 168, 83, 0.3) !important;
+    transition: all 0.2s ease !important;
+}
+
+#bottom-sheet .btn-light {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+    transition: all 0.2s ease !important;
+}
+
+#bottom-sheet .btn:hover {
+    transform: translateY(-2px);
+}
+
+#bottom-sheet .btn:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   6. MENÚS LATERALES (OFFCANVAS)
+   ========================================================================== */
+.offcanvas {
+    z-index: 1050 !important;
+    border-radius: 0 24px 24px 0 !important;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+.offcanvas-end {
+    border-radius: 24px 0 0 24px !important;
+}
+
+/* Tarjetas de Ruta (Dentro del menú derecho) */
+.route-card {
+    border-width: 1.5px !important;
+    border-style: solid !important;
+    transition: all 0.2s ease !important;
+}
+
+.route-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ==========================================================================
+   PALETA RECOMENDADA: EMERALD & MINT
+   ========================================================================== */
+
+/* Botón Principal (Localizar) */
+#bottom-sheet .btn-primary,
+#btn-recenter {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35) !important;
+    border: none !important;
+}
+
+/* Botón Secundario (Guardar) */
+#bottom-sheet .btn-success {
+    background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+    border: none !important;
+}
+
+/* Indicador GPS activo */
+#gps-indicator .bar {
+    background-color: #10b981 !important;
+}
+
+/* Foco e iluminación del Buscador */
+#topbar:focus-within {
+    border-color: rgba(5, 150, 105, 0.4) !important;
+    box-shadow: 0 8px 28px rgba(5, 150, 105, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Interacción en botones de zoom y brújula */
+.zoom-btn:hover, #compass:hover {
+    color: #059669 !important;
+}
+
+/* Animación de pulso para la ubicación en vivo */
+@keyframes ping {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    70%, 100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
